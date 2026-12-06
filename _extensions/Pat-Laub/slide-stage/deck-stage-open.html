@@ -35,8 +35,13 @@
     };
   }
 
-  function fitForViewport(width, height) {
-    var rotate = width < height && width <= PHONE_MAX;
+  function isTouchDevice() {
+    return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+
+  function fitForViewport(width, height, touch) {
+    if (touch === undefined) touch = isTouchDevice();
+    var rotate = touch && width < height && width <= PHONE_MAX;
     var fitW = rotate ? DECK_H : DECK_W;
     var fitH = rotate ? DECK_W : DECK_H;
     return {

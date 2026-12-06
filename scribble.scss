@@ -106,3 +106,30 @@ $link-color: #4465e9;
 .reveal .progress {
   pointer-events: none;
 }
+
+// Follow the device's dark mode on screen. Ink is stored and exported in its
+// light colours; inverting the layers only changes how it is displayed.
+@media screen and (prefers-color-scheme: dark) {
+  html,
+  body,
+  .reveal-viewport,
+  .deck-viewport-shell,
+  .deck-stage {
+    background: #1d1d1d;
+  }
+
+  .ink-layer,
+  .ink-guide {
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  .reveal-viewport .reveal .slide-number {
+    color: #ffffff59;
+  }
+
+  .reveal:not(.overview) .slides::before {
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 0 0 100vmax rgba(255, 255, 255, 0.035);
+  }
+}

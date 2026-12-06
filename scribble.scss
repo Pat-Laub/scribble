@@ -118,6 +118,16 @@ $link-color: #4465e9;
     background: #1d1d1d;
   }
 
+  :root {
+    --ink-panel-bg: #2c2c2e;
+    --ink-panel-fg: #f2f2f2;
+    --ink-panel-title: rgba(255, 255, 255, 0.8);
+    --ink-panel-muted: rgba(255, 255, 255, 0.5);
+    --ink-panel-rule: rgba(255, 255, 255, 0.15);
+    --ink-panel-hover: rgba(255, 255, 255, 0.1);
+    --ink-swatch-ring: 0 0 0 3px rgba(255, 255, 255, 0.25);
+  }
+
   .ink-layer,
   .ink-guide {
     filter: invert(1) hue-rotate(180deg);

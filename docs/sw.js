@@ -1,4 +1,4 @@
-const VERSION = "scribble-c6d8fdadcac0";
+const VERSION = "scribble-230780fe5e73";
 const FILES = [
   "apple-touch-icon.png",
   "icon-192.png",

@@ -55,7 +55,7 @@ format:
     # The MIT-licensed freehand annotation tool. Ink is saved per slide in the
     # browser's localStorage and can be exported. The reveal.js fixes it used to
     # be bundled with now come from the slide-stage extension.
-    revealjs-plugins:
+    filters:
       - annotate
     annotate:
       # This deck is the pad, so it differs from a lecture deck twice over: it

@@ -1,7 +1,7 @@
 # scribble
 
 A 4:3 blank reveal.js deck that grows a page at a time, with no title page and no typeset content.
-It is drawn at 2808 x 2106 (portrait.html: 2106 x 2808), the 12.9-inch iPad's shape, on the stage from the `Pat-Laub/slide-stage` format
+It is drawn at 2808 x 2106 (portrait.html: 2106 x 2808), the 12.9-inch iPad's shape, on the stage from the `Pat-Laub/lecture-slides` format
 extension, vendored as a git subtree in `_extensions/`, so the pad and the
 lecture decks share one coordinate system.
 Drawing uses the MIT-licensed [perfect-freehand](https://github.com/steveruizok/perfect-freehand) package through the self-contained `annotate.js` tool.
@@ -83,7 +83,7 @@ quarto render
 ## Layout
 
 The drawing tools are the `Pat-Laub/annotate` extension and the fixed 16:9 stage
-is `Pat-Laub/slide-stage`, both vendored as git subtrees under `_extensions/`.
+is `Pat-Laub/lecture-slides`, both vendored as git subtrees under `_extensions/`.
 This repo is the app: a blank pad that opts into page growth.
 
 ```
@@ -115,7 +115,7 @@ _extensions/Pat-Laub/scribble/
     perfect-freehand.min.js   vendored MIT stroke-shaping library
     annotate.scss             annotation UI styling; a theme layer, since it
                               needs the deck's own colours
-_extensions/Pat-Laub/slide-stage/   the fixed 16:9 stage, a git subtree
+_extensions/Pat-Laub/lecture-slides/   the fixed 16:9 stage, a git subtree
 index.qmd                 the blank pad
 no-pages.qmd              the same tools with page growth off, so the default
                           every other deck relies on is actually tested

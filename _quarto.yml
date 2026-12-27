@@ -15,11 +15,11 @@ project:
 
 format:
   # The fixed 16:9 stage and the reveal.js fixes come from the
-  # Pat-Laub/slide-stage format extension, vendored as a git subtree in
+  # Pat-Laub/lecture-slides format extension, vendored as a git subtree in
   # _extensions/. Refresh it with:
-  #   git subtree pull --prefix=_extensions/Pat-Laub/slide-stage \
+  #   git subtree pull --prefix=_extensions/Pat-Laub/lecture-slides \
   #       <repo> dist-vX.Y.Z --squash
-  slide-stage-revealjs:
+  lecture-slides-revealjs:
     # A blank writing surface: no title slide, no headings, no theme chrome
     # beyond the slide counter. Everything on screen is drawn by hand.
     # The browser tab / bookmark name. `pagetitle` rather than `title` because
@@ -54,7 +54,7 @@ format:
     height: 2106
     # The MIT-licensed freehand annotation tool. Ink is saved per slide in the
     # browser's localStorage and can be exported. The reveal.js fixes it used to
-    # be bundled with now come from the slide-stage extension.
+    # be bundled with now come from the lecture-slides extension.
     filters:
       - annotate
     annotate:

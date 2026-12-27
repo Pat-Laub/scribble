@@ -54,8 +54,7 @@ $ink-launcher-icon: 120px !default;
   position: absolute;
   // The layer fills the stage. There is no letterbox to cover any more: the
   // stage is the whole authored page and it is what gets scaled to the window,
-  // so a stroke started anywhere on screen is already over the layer. This is
-  // what OVERSCAN in annotate.js used to compensate for.
+  // so a stroke started anywhere on screen is already over the layer.
   left: 0;
   top: 0;
   width: 100%;
@@ -701,8 +700,8 @@ $ink-launcher-icon: 120px !default;
 }
 
 // Print view receives page-specific copies after Reveal has built its stacked
-// `.pdf-page` wrappers. Rules use the slide rectangle; ink keeps the same
-// overscan as the live layers so marks across an edge are retained.
+// `.pdf-page` wrappers. Rules and ink both use the slide rectangle, and marks
+// across its edge are retained by the visible overflow.
 .ink-print {
   overflow: visible;
   pointer-events: none;

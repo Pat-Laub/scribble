@@ -13,26 +13,26 @@ $ink-accent: #2668c7 !default;
 // The ring on the tool in hand, for the tools that draw in no colour of their
 // own. The ones that do -- pen, highlighter, eraser -- set `--ink-ring`.
 $ink-ring: #9b9790 !default;
-$ink-panel-width: 180px !default;
+$ink-panel-width: 60px !default;
 // The buttons in the options tray and the rows under the rail.
-$ink-button-size: 102px !default;
+$ink-button-size: 34px !default;
 // The rail is aimed at with a thumb mid-lecture, so it gets bigger targets than
 // the tray: as wide as the rail leaves room for, and as long as sharing out
 // $ink-panel-length between them makes them -- never less than square.
-$ink-rail-button-width: 150px !default;
-$ink-rail-icon: 76px !default;
+$ink-rail-button-width: 50px !default;
+$ink-rail-icon: 25.3px !default;
 // How long the rail is, as a share of the stage's shorter side, whichever way it
 // lies: turned along the top or bottom it keeps the length and the buttons it
 // had standing up. Not all of it: the ends of a side are left for whatever the
 // slide keeps there.
 $ink-panel-length: 0.75 !default;
 // The handle the rail is dragged by, across its length.
-$ink-grip-size: 84px !default;
+$ink-grip-size: 28px !default;
 // How far the rail keeps from the stage's edges, and the gap between the rail
 // and whatever opens beside it.
-$ink-dock-margin: 24px !default;
+$ink-dock-margin: 8px !default;
 // Matches the icon the stage draws in the corner row the pen joins.
-$ink-launcher-icon: 120px !default;
+$ink-launcher-icon: 40px !default;
 
 /*-- scss:rules --*/
 
@@ -49,6 +49,12 @@ $ink-launcher-icon: 120px !default;
 //     its sibling strokes to blend with. Layer-wide opacity also stops
 //     overlapping highlighter strokes from compounding into dark blotches.
 //
+// A phone gives each sheet over a moving slide about 150 MB, ink or no ink.
+.deck-stage > .ink-layer:empty,
+.deck-stage .ink-laser:empty {
+  visibility: hidden;
+}
+
 // Neither layer takes any input; `.ink-surface` below does that for both.
 .deck-stage > .ink-layer {
   position: absolute;
@@ -75,7 +81,7 @@ $ink-launcher-icon: 120px !default;
       font-weight: 400;
       paint-order: stroke;
       stroke: rgba(255, 255, 255, 0.75);
-      stroke-width: 1px;
+      stroke-width: 0.3px;
       stroke-linejoin: round;
     }
   }
@@ -101,7 +107,7 @@ $ink-launcher-icon: 120px !default;
   path {
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.5;
+    stroke-width: 0.5;
   }
 
   &.ink-rules-hidden {
@@ -137,26 +143,26 @@ $ink-launcher-icon: 120px !default;
   .ink-lasso {
     fill: rgba(38, 104, 199, 0.08);
     stroke: $ink-accent;
-    stroke-width: 2;
-    stroke-dasharray: 7 5;
+    stroke-width: 0.7;
+    stroke-dasharray: 2.3 1.7;
   }
 
   .ink-selection-box {
     fill: none;
     stroke: $ink-accent;
-    stroke-width: 1.5;
-    stroke-dasharray: 7 5;
+    stroke-width: 0.5;
+    stroke-dasharray: 2.3 1.7;
   }
 
   .ink-resize-handle {
     fill: #fff;
     stroke: $ink-accent;
-    stroke-width: 2;
+    stroke-width: 0.7;
   }
 }
 
 .deck-stage > .ink-layer .ink-selected {
-  filter: drop-shadow(0 0 3px rgba(38, 104, 199, 0.9));
+  filter: drop-shadow(0 0 1px rgba(38, 104, 199, 0.9));
 }
 
 // Overview is a grid of real slide sections, so each page gets its own compact
@@ -185,7 +191,7 @@ $ink-launcher-icon: 120px !default;
     path {
       fill: none;
       stroke: rgba(38, 104, 199, 0.2);
-      stroke-width: 1.5;
+      stroke-width: 0.5;
     }
   }
 }
@@ -257,8 +263,8 @@ $ink-launcher-icon: 120px !default;
   font-weight: 400;
 }
 
-.deck-stage > .ink-panel {
-  // Absolute inside the stage, not fixed: the stage's transform would be the
+.deck-viewport-shell .ink-panel {
+  // Absolute inside a box over the stage, not fixed: its transform would be the
   // containing block for `fixed` regardless, so say what is meant. Offsets are
   // authored page units and scale with everything else.
   //
@@ -275,7 +281,7 @@ $ink-launcher-icon: 120px !default;
   width: $ink-panel-width;
   min-height: calc(#{$ink-panel-length} * var(--ink-stage-side, 100%));
   max-height: calc(100% - #{2 * $ink-dock-margin});
-  padding: 0 0 15px;
+  padding: 0 0 5px;
   // A thumb that rolls a little while it taps would otherwise be read as the
   // start of a pan, and a cancelled pan leaves no click: the tool the tap was
   // for is never chosen. Nothing on the rail scrolls, so refuse the gesture.
@@ -283,9 +289,9 @@ $ink-launcher-icon: 120px !default;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
-  border-radius: 36px;
+  border-radius: 12px;
   background: var(--ink-panel-bg, #fff);
-  box-shadow: 0 6px 36px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 
   &.active {
     display: flex;
@@ -293,9 +299,9 @@ $ink-launcher-icon: 120px !default;
 
   > hr {
     flex: none;
-    width: 84px;
-    height: 3px;
-    margin: 12px 0;
+    width: 28px;
+    height: 1px;
+    margin: 4px 0;
     border: 0;
     background: var(--ink-panel-rule, rgba(0, 0, 0, 0.15));
   }
@@ -308,19 +314,19 @@ $ink-launcher-icon: 120px !default;
     min-width: calc(#{$ink-panel-length} * var(--ink-stage-side, 100%));
     max-width: calc(100% - #{2 * $ink-dock-margin});
     min-height: 0;
-    padding: 0 15px 0 0;
+    padding: 0 5px 0 0;
 
     > hr {
-      width: 3px;
-      height: 84px;
-      margin: 0 12px;
+      width: 1px;
+      height: 28px;
+      margin: 0 4px;
     }
   }
 }
 
 // What the rail is moved by. It takes the pointer itself (see dragPanel() in
 // annotate.js), so a drag here is never ink and never a tap on a tool.
-.deck-stage > .ink-panel > .ink-grip {
+.deck-viewport-shell .ink-panel > .ink-grip {
   flex: none;
   display: flex;
   align-items: center;
@@ -332,30 +338,30 @@ $ink-launcher-icon: 120px !default;
 
   &::before {
     content: "";
-    width: 66px;
-    height: 12px;
-    border-radius: 6px;
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
     background: rgba(0, 0, 0, 0.3);
   }
 }
 
-.deck-stage > .ink-panel.ink-dragging > .ink-grip {
+.deck-viewport-shell .ink-panel.ink-dragging > .ink-grip {
   cursor: grabbing;
 }
 
-.deck-stage > .ink-panel.ink-across > .ink-grip {
+.deck-viewport-shell .ink-panel.ink-across > .ink-grip {
   width: $ink-grip-size;
   height: 100%;
 
   &::before {
-    width: 12px;
-    height: 66px;
+    width: 4px;
+    height: 22px;
   }
 }
 
 // Folded by a tap on the grip: the grip, to move it and to open it again, and
 // the tool in hand, to show what a stroke will be.
-.deck-stage > .ink-panel.ink-collapsed {
+.deck-viewport-shell .ink-panel.ink-collapsed {
   min-height: 0;
   min-width: 0;
 
@@ -364,21 +370,21 @@ $ink-launcher-icon: 120px !default;
   }
 }
 
-.deck-stage .ink-delay-row {
+.deck-viewport-shell .ink-delay-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 9px;
+  padding-bottom: 3px;
 
   .ink-delay {
     flex: 1;
-    height: 80px;
+    height: 26.7px;
   }
 }
 
-.deck-stage .ink-btn,
-.deck-stage .ink-swatch,
-.deck-stage .ink-option {
+.deck-viewport-shell .ink-btn,
+.deck-viewport-shell .ink-swatch,
+.deck-viewport-shell .ink-option {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -386,7 +392,7 @@ $ink-launcher-icon: 120px !default;
   height: $ink-button-size;
   padding: 0;
   border: 0;
-  border-radius: 24px;
+  border-radius: 8px;
   background: transparent;
   color: var(--ink-panel-fg, #{$mainColor});
   cursor: pointer;
@@ -397,8 +403,8 @@ $ink-launcher-icon: 120px !default;
   }
 
   svg {
-    width: 60px;
-    height: 60px;
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -406,8 +412,8 @@ $ink-launcher-icon: 120px !default;
 // panel has beyond their square minimum, so a taller stage gives each of them a
 // taller target rather than leaving a gap at the ends. The rows in the tray and
 // the selection actions are not children of the rail and keep the plain size.
-.deck-stage > .ink-panel > .ink-btn,
-.deck-stage > .ink-panel > .ink-swatch {
+.deck-viewport-shell .ink-panel > .ink-btn,
+.deck-viewport-shell .ink-panel > .ink-swatch {
   // From a basis of nothing, so a swatch and a tool come out the same height
   // whatever each holds.
   flex: 1 1 0;
@@ -429,17 +435,17 @@ $ink-launcher-icon: 120px !default;
 }
 
 // The tool in hand wears a ring in the colour it will draw, the way a chosen
-// swatch already does. It is drawn inside the button: the rail is 180px across
-// and a button 150px, so a ring outside it would sit on the panel's edge.
+// swatch already does. It is drawn inside the button: the rail is 60px across
+// and a button 50px, so a ring outside it would sit on the panel's edge.
 // A filled block would also be $ink-accent, which is the Blue swatch exactly --
 // the mark for "this tool" cannot be one of the five colours it draws in.
-.deck-stage .ink-btn.active {
-  box-shadow: inset 0 0 0 7px var(--ink-ring, #{$ink-ring});
+.deck-viewport-shell .ink-btn.active {
+  box-shadow: inset 0 0 0 2.3px var(--ink-ring, #{$ink-ring});
 }
 
 // The labelled rows in the tray are not the rail: nothing there draws, so
 // there is no colour to carry and the plain fill still reads best.
-.deck-stage .ink-option.active {
+.deck-viewport-shell .ink-option.active {
   background: $ink-accent;
   color: #fff;
 }
@@ -447,21 +453,21 @@ $ink-launcher-icon: 120px !default;
 // Less-frequent and session-level controls live beside the writing rail. The
 // rail stays short and glanceable, while labels make this panel self-explanatory
 // when it is opened at the start of a lecture or for an occasional edit.
-.deck-stage .ink-more {
+.deck-viewport-shell .ink-more {
   position: absolute;
   top: 50%;
-  right: calc(100% + 24px);
+  right: calc(100% + 8px);
   transform: translateY(-50%);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  width: 630px;
-  padding: 30px;
-  border-radius: 36px;
+  width: 210px;
+  padding: 10px;
+  border-radius: 12px;
   background: var(--ink-panel-bg, #fff);
   color: var(--ink-panel-fg, #{$mainColor});
-  box-shadow: 0 6px 36px rgba(0, 0, 0, 0.25);
-  font-size: 42px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  font-size: 14px;
 
   &[hidden] {
     display: none;
@@ -469,8 +475,8 @@ $ink-launcher-icon: 120px !default;
 
   hr {
     width: 100%;
-    height: 3px;
-    margin: 18px 0;
+    height: 1px;
+    margin: 6px 0;
     border: 0;
     background: var(--ink-panel-rule, rgba(0, 0, 0, 0.15));
   }
@@ -479,17 +485,17 @@ $ink-launcher-icon: 120px !default;
 // The store filling up stops the ink being kept while it stays on screen, so
 // the notice sits beside the rail where the pen already is, and stays until a
 // save succeeds.
-.deck-stage .ink-warning {
+.deck-viewport-shell .ink-warning {
   position: absolute;
   bottom: 0;
-  right: calc(100% + 24px);
-  width: 900px;
-  padding: 24px 30px;
-  border-radius: 24px;
+  right: calc(100% + 8px);
+  width: 300px;
+  padding: 8px 10px;
+  border-radius: 8px;
   background: #fff3cd;
-  box-shadow: 0 6px 36px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
   color: #6b4d00;
-  font-size: 48px;
+  font-size: 16px;
   line-height: 1.3;
   text-align: left;
 
@@ -501,7 +507,7 @@ $ink-launcher-icon: 120px !default;
 // The tray, the selection actions and the storage notice open on whichever
 // side of the rail faces into the stage, which placePanel() says as
 // `data-open`. The rules above are the rail on the right, opening leftwards.
-.deck-stage > .ink-panel[data-open="right"] {
+.deck-viewport-shell .ink-panel[data-open="right"] {
   .ink-more,
   .ink-selection-actions,
   .ink-warning {
@@ -510,8 +516,8 @@ $ink-launcher-icon: 120px !default;
   }
 }
 
-.deck-stage > .ink-panel[data-open="up"],
-.deck-stage > .ink-panel[data-open="down"] {
+.deck-viewport-shell .ink-panel[data-open="up"],
+.deck-viewport-shell .ink-panel[data-open="down"] {
   .ink-more,
   .ink-selection-actions {
     right: auto;
@@ -524,7 +530,7 @@ $ink-launcher-icon: 120px !default;
   }
 }
 
-.deck-stage > .ink-panel[data-open="up"] {
+.deck-viewport-shell .ink-panel[data-open="up"] {
   .ink-more,
   .ink-selection-actions,
   .ink-warning {
@@ -533,7 +539,7 @@ $ink-launcher-icon: 120px !default;
   }
 }
 
-.deck-stage > .ink-panel[data-open="down"] {
+.deck-viewport-shell .ink-panel[data-open="down"] {
   .ink-more,
   .ink-selection-actions,
   .ink-warning {
@@ -545,62 +551,61 @@ $ink-launcher-icon: 120px !default;
 // Selection actions are close to the lasso tool without making the main rail
 // permanently taller. Paste stays here after a slide change; Copy and Delete
 // enable as soon as a lasso encloses ink.
-.deck-stage .ink-selection-actions {
+.deck-viewport-shell .ink-selection-actions {
   position: absolute;
   top: 50%;
-  right: calc(100% + 24px);
+  right: calc(100% + 8px);
   transform: translateY(-50%);
   display: flex;
-  gap: 6px;
-  padding: 15px;
-  border-radius: 36px;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 12px;
   background: var(--ink-panel-bg, #fff);
-  box-shadow: 0 6px 36px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
 
   &[hidden] {
     display: none;
   }
 }
 
-.deck-stage .ink-more-title {
-  padding: 0 15px 12px;
+.deck-viewport-shell .ink-more-title {
+  padding: 0 5px 4px;
   color: var(--ink-panel-title, rgba(0, 0, 0, 0.72));
-  font-size: 48px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-align: left;
 }
 
-.deck-stage .ink-version {
-  padding: 0 15px;
+.deck-viewport-shell .ink-version {
+  padding: 0 5px;
   color: var(--ink-panel-muted, rgba(0, 0, 0, 0.5));
-  font-size: 36px;
+  font-size: 12px;
   text-align: left;
 }
 
-.deck-stage .ink-width-row {
+.deck-viewport-shell .ink-width-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
 
   // The SVG scales to its own box, so the width it reports is only as legible
-  // as the box is tall: at the intrinsic 22px it renders a few pixels high on a
-  // fitted deck.
+  // as the box is tall.
   .ink-nib {
     flex: 1;
-    height: 80px;
+    height: 26.7px;
   }
 }
 
-.deck-stage .ink-rule-title {
-  padding-top: 15px;
+.deck-viewport-shell .ink-rule-title {
+  padding-top: 5px;
 }
 
-.deck-stage .ink-rule-row {
+.deck-viewport-shell .ink-rule-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 9px;
+  padding-bottom: 3px;
 
   .ink-rule-preview {
     flex: 1;
@@ -608,43 +613,43 @@ $ink-launcher-icon: 120px !default;
   }
 }
 
-.deck-stage .ink-option {
+.deck-viewport-shell .ink-option {
   justify-content: flex-start;
   width: 100%;
-  height: 114px;
-  gap: 30px;
-  padding: 0 27px;
+  height: 38px;
+  gap: 10px;
+  padding: 0 9px;
   font: inherit;
   white-space: nowrap;
 
   svg {
-    flex: 0 0 60px;
+    flex: 0 0 20px;
   }
 }
 
-.deck-stage .ink-btn[disabled],
-.deck-stage .ink-option[disabled] {
+.deck-viewport-shell .ink-btn[disabled],
+.deck-viewport-shell .ink-option[disabled] {
   opacity: 0.25;
   background: transparent;
   cursor: default;
 }
 
-.deck-stage .ink-option[hidden] {
+.deck-viewport-shell .ink-option[hidden] {
   display: none;
 }
 
 // Each swatch shows its colour as a dot; the button's `color` is set inline by
 // annotate.js, so the dot and its selection ring both just use currentColor.
-.deck-stage .ink-swatch::before {
+.deck-viewport-shell .ink-swatch::before {
   content: "";
-  width: 60px;
-  height: 60px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: currentColor;
   box-shadow: var(--ink-swatch-ring, none);
 }
-.deck-stage .ink-swatch.active::before {
-  box-shadow: 0 0 0 9px var(--ink-panel-bg, #fff), 0 0 0 15px currentColor;
+.deck-viewport-shell .ink-swatch.active::before {
+  box-shadow: 0 0 0 3px var(--ink-panel-bg, #fff), 0 0 0 5px currentColor;
 }
 
 // The row itself, and the box and colour of a button in it, come from the
@@ -683,10 +688,11 @@ $ink-launcher-icon: 120px !default;
     display: none !important;
   }
 }
-// The layers hang off the stage, which is an *ancestor* of `.reveal`, so a
-// `.reveal.overview` descendant rule never reaches them.
+// The layers hang off the stage and the panel off the shell round it, which are
+// *ancestors* of `.reveal`, so a `.reveal.overview` descendant rule never
+// reaches them.
 .reveal.overview,
-.deck-stage:has(.reveal.overview) {
+.deck-viewport-shell:has(.reveal.overview) {
   .ink-panel,
   .deck-launchers,
   .ink-guide,
@@ -719,7 +725,7 @@ $ink-launcher-icon: 120px !default;
     path {
       fill: none;
       stroke: rgba(38, 104, 199, 0.2);
-      stroke-width: 1.5;
+      stroke-width: 0.5;
     }
   }
 }
@@ -787,7 +793,7 @@ $ink-launcher-icon: 120px !default;
 // The ink itself stays, since showing it is the whole point of that view.
 // `multiplex-audience` is set on <html> by the multiplex plugin.
 .multiplex-audience {
-  .deck-stage > .ink-panel {
+  .deck-viewport-shell .ink-panel {
     display: none !important;
   }
 
@@ -808,7 +814,7 @@ $ink-launcher-icon: 120px !default;
 }
 
 .multiplex-audience.ink-chrome-on {
-  .deck-stage > .ink-panel.active {
+  .deck-viewport-shell .ink-panel.active {
     display: flex !important;
   }
 
@@ -819,14 +825,14 @@ $ink-launcher-icon: 120px !default;
 %multiplex-pill {
   position: fixed;
   left: 50%;
-  bottom: 42px;
+  bottom: 14px;
   transform: translateX(-50%);
   z-index: 60;
   padding: 0.3em 0.9em;
-  border-radius: 2997px;
+  border-radius: 999px;
   background: rgba(0, 0, 0, 0.55);
   color: #fff;
-  font-size: calc(var(--r-main-font-size, 39px) * 0.5 * var(--chip-scale, 1));
+  font-size: calc(var(--r-main-font-size, 13px) * 0.5 * var(--chip-scale, 1));
   font-family: sans-serif;
 }
 
@@ -857,7 +863,7 @@ $ink-launcher-icon: 120px !default;
   button {
     padding: 0.15em 0.75em;
     border: 0;
-    border-radius: 2997px;
+    border-radius: 999px;
     background: #fff;
     color: #000;
     font: inherit;

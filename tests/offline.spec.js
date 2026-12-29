@@ -1,10 +1,6 @@
 const { test, expect } = require('@playwright/test');
 const { openPad, paths, untilSaved, drawStroke } = require('./support/pad');
 
-// Playwright can only drive service workers in chromium; the other engines
-// ignore them under automation, so there is nothing to test there.
-test.skip(({ browserName }) => browserName !== 'chromium', 'service workers are chromium-only in Playwright');
-
 test('the pad opens and keeps its ink with the network gone', async ({ page, context }) => {
   await openPad(page);
   await page.evaluate(() => navigator.serviceWorker.ready);

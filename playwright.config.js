@@ -18,6 +18,9 @@ if (process.platform === 'darwin') {
 
 // `test/` holds the DOM-free node:test units; `tests/` holds these browser
 // tests, which are what actually cover the drawing tools.
+// Playwright can only drive service workers in chromium.
+const chromiumOnly = '**/offline.spec.js';
+
 module.exports = defineConfig({
   testDir: './tests',
   timeout: 30_000,
@@ -32,8 +35,8 @@ module.exports = defineConfig({
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'], launchOptions: { env: firefoxEnv } } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } }
+    { name: 'firefox', testIgnore: chromiumOnly, use: { ...devices['Desktop Firefox'], launchOptions: { env: firefoxEnv } } },
+    { name: 'webkit', testIgnore: chromiumOnly, use: { ...devices['Desktop Safari'] } }
   ],
   webServer: [
     { command: 'node tests/support/static-server.js', port: 4181, reuseExistingServer: !process.env.CI }

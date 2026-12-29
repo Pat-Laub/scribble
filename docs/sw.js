@@ -1,4 +1,4 @@
-const VERSION = "scribble-33fddc9c9e03";
+const VERSION = "scribble-fa38462266f0";
 const FILES = [
   "apple-touch-icon.png",
   "icon-192.png",
@@ -7,7 +7,7 @@ const FILES = [
   "index_files/libs/clipboard/clipboard.min.js",
   "index_files/libs/quarto-html/light-border.css",
   "index_files/libs/quarto-html/popper.min.js",
-  "index_files/libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css",
+  "index_files/libs/quarto-html/quarto-syntax-highlighting-b854d0b877771cb478e628fe8c1a9b2a.css",
   "index_files/libs/quarto-html/tabby.min.js",
   "index_files/libs/quarto-html/tippy.css",
   "index_files/libs/quarto-html/tippy.umd.min.js",
@@ -36,7 +36,7 @@ const FILES = [
   "index_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf",
   "index_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff",
   "index_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro.css",
-  "index_files/libs/revealjs/dist/theme/quarto-d91b24a9fdab3225dd26fdcbaa29a6f1.css",
+  "index_files/libs/revealjs/dist/theme/quarto-ee51821f84678852d8234a3c138fe9f7.css",
   "index_files/libs/revealjs/plugin/highlight/highlight.esm.js",
   "index_files/libs/revealjs/plugin/highlight/highlight.js",
   "index_files/libs/revealjs/plugin/highlight/monokai.css",
@@ -79,7 +79,7 @@ const FILES = [
   "portrait_files/libs/clipboard/clipboard.min.js",
   "portrait_files/libs/quarto-html/light-border.css",
   "portrait_files/libs/quarto-html/popper.min.js",
-  "portrait_files/libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css",
+  "portrait_files/libs/quarto-html/quarto-syntax-highlighting-b854d0b877771cb478e628fe8c1a9b2a.css",
   "portrait_files/libs/quarto-html/tabby.min.js",
   "portrait_files/libs/quarto-html/tippy.css",
   "portrait_files/libs/quarto-html/tippy.umd.min.js",
@@ -108,7 +108,7 @@ const FILES = [
   "portrait_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf",
   "portrait_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff",
   "portrait_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro.css",
-  "portrait_files/libs/revealjs/dist/theme/quarto-f296a57ececda2c977799070a53f45d6.css",
+  "portrait_files/libs/revealjs/dist/theme/quarto-80b7937877e1102ad1c9ddef6c9e60cd.css",
   "portrait_files/libs/revealjs/plugin/highlight/highlight.esm.js",
   "portrait_files/libs/revealjs/plugin/highlight/highlight.js",
   "portrait_files/libs/revealjs/plugin/highlight/monokai.css",

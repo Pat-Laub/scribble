@@ -40,6 +40,10 @@ async function drag(page, points, steps = 8) {
   return box;
 }
 
+// save() is debounced.
+const untilSaved = page => page.waitForFunction(() =>
+  Object.keys(localStorage).some(k => /^reveal-ink-v\d+:/.test(k)));
+
 async function drawStroke(page, points = [[0.3, 0.45], [0.45, 0.5], [0.6, 0.45]]) {
   await tool(page, 'pen').click();
   return drag(page, points);
@@ -47,4 +51,4 @@ async function drawStroke(page, points = [[0.3, 0.45], [0.45, 0.5], [0.6, 0.45]]
 
 const mod = process.platform === 'darwin' ? 'Meta' : 'Control';
 
-module.exports = { openPad, paths, tool, act, openMore, drag, drawStroke, mod };
+module.exports = { openPad, paths, tool, act, openMore, drag, untilSaved, drawStroke, mod };

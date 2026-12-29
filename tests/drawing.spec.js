@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-const { openPad, paths, drawStroke } = require('./support/pad');
+const { openPad, paths, untilSaved, drawStroke } = require('./support/pad');
 
 test('the pad opens ready to draw', async ({ page }) => {
   const failures = [];
@@ -15,7 +15,7 @@ test('a stroke is drawn and survives a reload', async ({ page }) => {
   await drawStroke(page);
   await expect(paths(page)).toHaveCount(1);
 
-  await page.waitForTimeout(600);   // the debounced save
+  await untilSaved(page);
   await page.reload();
   await page.waitForFunction(() => window.Reveal && Reveal.isReady());
   await expect(paths(page)).toHaveCount(1);

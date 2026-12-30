@@ -1,4 +1,4 @@
-const VERSION = "scribble-cfee8d8bbf13";
+const VERSION = "scribble-2fd69e08a3be";
 const FILES = [
   "apple-touch-icon.png",
   "icon-192.png",
@@ -36,7 +36,7 @@ const FILES = [
   "index_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf",
   "index_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff",
   "index_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro.css",
-  "index_files/libs/revealjs/dist/theme/quarto-ee51821f84678852d8234a3c138fe9f7.css",
+  "index_files/libs/revealjs/dist/theme/quarto-66f17bcc0d7878dd6ae8fa750f109521.css",
   "index_files/libs/revealjs/plugin/highlight/highlight.esm.js",
   "index_files/libs/revealjs/plugin/highlight/highlight.js",
   "index_files/libs/revealjs/plugin/highlight/monokai.css",
@@ -108,7 +108,7 @@ const FILES = [
   "portrait_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.ttf",
   "portrait_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro-semibolditalic.woff",
   "portrait_files/libs/revealjs/dist/theme/fonts/source-sans-pro/source-sans-pro.css",
-  "portrait_files/libs/revealjs/dist/theme/quarto-80b7937877e1102ad1c9ddef6c9e60cd.css",
+  "portrait_files/libs/revealjs/dist/theme/quarto-b47e5818fb2bb67d56fbe728c35c9a83.css",
   "portrait_files/libs/revealjs/plugin/highlight/highlight.esm.js",
   "portrait_files/libs/revealjs/plugin/highlight/highlight.js",
   "portrait_files/libs/revealjs/plugin/highlight/monokai.css",

@@ -18,7 +18,7 @@ format:
   # Pat-Laub/lecture-slides format extension, vendored as a git subtree in
   # _extensions/. Refresh it with:
   #   git subtree pull --prefix=_extensions/Pat-Laub/lecture-slides \
-  #       <repo> dist-vX.Y.Z --squash
+  #       <repo> vX.Y.Z --squash
   lecture-slides-revealjs:
     # A blank writing surface: no title slide, no headings, no theme chrome
     # beyond the slide counter. Everything on screen is drawn by hand.

@@ -16,8 +16,6 @@ if (process.platform === 'darwin') {
   spawn('caffeinate', ['-du', '-w', String(process.pid)], { stdio: 'ignore' }).unref();
 }
 
-// `test/` holds the DOM-free node:test units; `tests/` holds these browser
-// tests, which are what actually cover the drawing tools.
 // Playwright can only drive service workers in chromium.
 const chromiumOnly = '**/offline.spec.js';
 

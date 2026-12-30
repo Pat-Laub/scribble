@@ -1,24 +1,22 @@
 project:
   type: default
+  render:
+    - index.qmd
+    - portrait.qmd
   # Committed to git so GitHub Pages can serve the deck straight from docs/.
   output-dir: docs
   resources:
-    - manifest.webmanifest
-    - icon-192.png
-    - icon-512.png
-    - apple-touch-icon.png
+    - /manifest.webmanifest
+    - /icon-192.png
+    - /icon-512.png
+    - /apple-touch-icon.png
   post-render:
-    # Give Safari a new URL whenever annotation code changes. The generated
-    # filenames use content hashes, matching Quarto's treatment of its CSS.
-    - node scripts/fingerprint-annotation-assets.js
     - node scripts/write-service-worker.js
 
 format:
-  # The fixed 16:9 stage and the reveal.js fixes come from the
+  # The fixed stage and the reveal.js fixes come from the
   # Pat-Laub/lecture-slides format extension, vendored as a git subtree in
-  # _extensions/. Refresh it with:
-  #   git subtree pull --prefix=_extensions/Pat-Laub/lecture-slides \
-  #       <repo> vX.Y.Z --squash
+  # _extensions/. Refresh it with `update-extensions`.
   lecture-slides-revealjs:
     # A blank writing surface: no title slide, no headings, no theme chrome
     # beyond the slide counter. Everything on screen is drawn by hand.

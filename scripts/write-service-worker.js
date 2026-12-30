@@ -3,9 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 // Writes <output>/sw.js, which precaches the rendered pad so the Home Screen
-// app opens without a network. Run after fingerprinting: the cache is named
-// after a hash of every precached file, so any change to the site gives a new
-// sw.js, which Safari installs on the next online launch.
+// app opens without a network. The cache is named after a hash of every
+// precached file, so any change to the site gives a new sw.js, which Safari
+// installs on the next online launch.
 const ROOT_FILES = ['index.html', 'portrait.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
 function listFiles(outputDir, dir) {
